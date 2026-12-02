@@ -1,18 +1,229 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
-  <title>Hiroba</title>
-  <script type="module" crossorigin src="/assets/index-DrKneNzA.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DtGqb1Rn.css">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALTools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from CLR.css (same names). When wiring into the repo, delete this block and link clr.css instead. */
+:root {
+  --leaf-500: #7CBF57;
+  --sky-50: #E1F0FB;    --sky-500: #4FA3DE;
+  --peach-50: #FCE9DC;  --peach-500: #E9884F;
+  --grape-50: #EEE3F7;  --grape-500: #9B6BC7;
+  --mint-50: #E1F7F0;   --mint-500: #4DC2A0;
+
+  --sand-0: #FFFFFF;
+  --sand-50: #F7F2E9;
+  --sand-100: #EDE6D4;
+  --sand-300: #D1C5A9;
+  --sand-700: #6F654D;
+  --sand-900: #353127;
+
+  --surface-base: var(--sand-50);
+  --surface-panel: var(--sand-100);
+  --surface-card: var(--sand-0);
+  --text-primary: var(--sand-900);
+  --text-secondary: var(--sand-700);
+  --stroke-default: var(--sand-300);
+
+  --font-display: 'Fredoka', sans-serif;
+  --font-ui: 'Nunito', sans-serif;
+
+  --r-lg: 16px;
+  --r-md: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--surface-base);
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display { font-family: var(--font-display); }
+
+.home-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 20px;
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--leaf-500);
+  display: grid; place-items: center;
+}
+.brand-logo svg { width: 20px; height: 20px; }
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tools-panel {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Cardbox's .deck-card, sitting straight on the page background, so it gets a visible default stroke */
+.tool-card {
+  --accent: var(--grape-500);
+  --accent-subtle: var(--grape-50);
+  background: var(--surface-card);
+  border-radius: var(--r-lg);
+  border: 2px solid var(--stroke-default);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.tool-card:hover { border-color: var(--accent); }
+.tool-card:active { opacity: 0.85; }
+.tool-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.cardbox  { --accent: var(--grape-500); --accent-subtle: var(--grape-50); }
+.unit     { --accent: var(--sky-500);   --accent-subtle: var(--sky-50); }
+.momotaro { --accent: var(--peach-500); --accent-subtle: var(--peach-50); }
+.blocks   { --accent: var(--mint-500);  --accent-subtle: var(--mint-50); }
+
+/* Screenshot slot: add img/<name>.png and it covers the icon */
+.tool-shot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--accent-subtle);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.tool-shot svg { width: 48px; height: 48px; color: var(--accent); }
+.tool-shot img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.tool-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.tool-desc {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.tool-text { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+
+/* Phones: stack and scroll */
+@media (max-width: 600px) {
+  html, body { height: auto; min-height: 100dvh; }
+  .home-screen { height: auto; }
+  .tools-panel { grid-template-columns: 1fr; grid-template-rows: none; }
+  .tool-shot { flex: none; aspect-ratio: 16 / 10; }
+}
+</style>
 </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<body>
+<div class="home-screen">
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4-9 9H5.5v-4z"/><path d="M12.5 7.5l4 4"/></svg>
+      </div>
+      <h1 class="brand-name">ALTools</h1>
+    </div>
+  </header>
+
+  <main class="tools-panel">
+
+    <!-- Update each href once the final URLs are settled -->
+    <a class="tool-card cardbox" href="https://dmnfang.github.io/cardbox-app/">
+      <div class="tool-shot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11"/></svg>
+        <img src="img/cardbox.png" alt="" onerror="this.remove()">
+      </div>
+      <div class="tool-text">
+        <h2 class="tool-name">Cardbox</h2>
+        <p class="tool-desc">Flashcard games</p>
+      </div>
+    </a>
+
+    <a class="tool-card unit" href="#">
+      <div class="tool-shot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <img src="img/unit-corner.png" alt="" onerror="this.remove()">
+      </div>
+      <div class="tool-text">
+        <h2 class="tool-name">Unit Corner</h2>
+        <p class="tool-desc">One app for each unit</p>
+      </div>
+    </a>
+
+    <a class="tool-card momotaro" href="https://dmnfang.github.io/momotaro-v2">
+      <div class="tool-shot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20c-4.5 0-8-3-8-7 0-3 2.5-5 5-5 1.2 0 2.200.4 3 1 .8-.6 1.800-1 3-1 2.500 0 5 2 5 5 0 4-3.500 7-8 7z"/><path d="M11 8c0-2 1-3.500 3-4"/></svg>
+        <img src="img/momotaro.png" alt="" onerror="this.remove()">
+      </div>
+      <div class="tool-text">
+        <h2 class="tool-name">Momotaro</h2>
+        <p class="tool-desc">Unit reviews</p>
+      </div>
+    </a>
+
+    <a class="tool-card blocks" href="https://dmnfang.github.io/blocks/">
+      <div class="tool-shot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="8" height="6" rx="1.5"/><rect x="12" y="9" width="10" height="6" rx="1.5"/><path d="M6 9V6h5M17 15v3h-5"/></svg>
+        <img src="img/blocks.png" alt="" onerror="this.remove()">
+      </div>
+      <div class="tool-text">
+        <h2 class="tool-name">Blocks</h2>
+        <p class="tool-desc">Sentence building</p>
+      </div>
+    </a>
+
+  </main>
+</div>
+</body>
 </html>
