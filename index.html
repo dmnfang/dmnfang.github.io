@@ -14,7 +14,6 @@
   --sky-50: #E1F0FB;    --sky-500: #4FA3DE;
   --peach-50: #FCE9DC;  --peach-500: #E9884F;
   --grape-50: #EEE3F7;  --grape-500: #9B6BC7;
-  --mint-50: #E1F7F0;   --mint-500: #4DC2A0;
 
   --sand-0: #FFFFFF;
   --sand-50: #F7F2E9;
@@ -90,8 +89,8 @@ h1, h2, h3, .display { font-family: var(--font-display); }
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
   gap: 16px;
 }
 
@@ -120,13 +119,11 @@ h1, h2, h3, .display { font-family: var(--font-display); }
 .cardbox  { --accent: var(--grape-500); --accent-subtle: var(--grape-50); }
 .unit     { --accent: var(--sky-500);   --accent-subtle: var(--sky-50); }
 .momotaro { --accent: var(--peach-500); --accent-subtle: var(--peach-50); }
-.blocks   { --accent: var(--mint-500);  --accent-subtle: var(--mint-50); }
 
 /* Screenshot slot: add img/<name>.png and it covers the icon */
 .tool-shot {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  aspect-ratio: 16 / 9;
   background: var(--accent-subtle);
   border-radius: var(--r-md);
   overflow: hidden;
@@ -155,12 +152,11 @@ h1, h2, h3, .display { font-family: var(--font-display); }
 }
 .tool-text { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
 
-/* Phones: stack and scroll */
-@media (max-width: 600px) {
+/* Narrow screens: stack and scroll */
+@media (max-width: 700px) {
   html, body { height: auto; min-height: 100dvh; }
   .home-screen { height: auto; }
-  .tools-panel { grid-template-columns: 1fr; grid-template-rows: none; }
-  .tool-shot { flex: none; aspect-ratio: 16 / 10; }
+  .tools-panel { grid-template-columns: 1fr; align-content: start; }
 }
 </style>
 </head>
@@ -212,16 +208,6 @@ h1, h2, h3, .display { font-family: var(--font-display); }
       </div>
     </a>
 
-    <a class="tool-card blocks" href="https://dmnfang.github.io/blocks/">
-      <div class="tool-shot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="8" height="6" rx="1.5"/><rect x="12" y="9" width="10" height="6" rx="1.5"/><path d="M6 9V6h5M17 15v3h-5"/></svg>
-        <img src="/assets/blocks-CYEGcYIx.png" alt="" onerror="this.remove()">
-      </div>
-      <div class="tool-text">
-        <h2 class="tool-name">Blocks</h2>
-        <p class="tool-desc">Sentence building</p>
-      </div>
-    </a>
 
   </main>
 </div>
